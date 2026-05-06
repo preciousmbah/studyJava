@@ -8,25 +8,16 @@ public class account {
     }
 
     public double deposit(double amount) {
-        if (amount < 1) {
-            System.out.println("Must deposit valid money");
-        } else {
-            balance += amount;
-        }
-
+        balance = balance + amount;
         return balance;
     }
 
-    public double withdraw(double amount) {
+    public void withdraw(double amount) {
         if (amount > balance) {
-            System.out.println("Cannot withdraw more that what is in the account");
-        } else if (amount < 0) {
-            System.out.println("Amount to withdraw must be valid");
-        } else {
-            amount -= balance;
+            System.out.println("You cannot withdraw more than what is in the account!!!");
+            return;
         }
-        return balance;
-
+        balance = balance - amount;
     }
 
 }
