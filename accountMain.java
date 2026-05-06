@@ -77,24 +77,22 @@ public class accountMain {
                             amount = scanner.nextDouble();
                             scanner.nextLine();
 
-                            if (amount < 0) {
-                                System.out.println("Amount cant be less than 0!");
-                                amount = scanner.nextDouble();
+                            if (amount <= 0) {
+                                System.out.println("Amount cant be less than 0!, Try again: ");
                                 continue;
 
                             } else if (amount > 10000) {
-                                System.out.println("Amount cannot be more than 10k!");
-                                amount = scanner.nextDouble();
+                                System.out.println("Amount cannot be more than 10k!, Try again: ");
                                 continue;
                             }
                             break;
 
                         } catch (InputMismatchException e) {
-                            System.out.println("Input a valid amount: ");
-                            amount = scanner.nextDouble();
+                            System.out.println("Input a valid amount!!! ");
+                            scanner.nextLine();
                         }
                     }
-                    target.deposit(0);
+                    target.deposit(amount);
                     System.out.println("Deposit successful - wooohoo");
                     break;
 
@@ -106,6 +104,7 @@ public class accountMain {
                     account aim = null;
                     for (account i : accounts) {
                         if (i.name.equalsIgnoreCase(bName)) {
+                            aim = i;
                             break;
                         }
                     }
@@ -120,16 +119,16 @@ public class accountMain {
                         System.out.println("how much would you like to withdraw: ");
                         try {
                             withdraww = scanner.nextDouble();
+                            scanner.nextLine();
                             if (withdraww <= 0) {
-                                System.out.println("You cannot withdraw £0 or less: ");
-                                withdraww = scanner.nextDouble();
+                                System.out.println("You cannot withdraw £0 or less, Try again: ");
                                 continue;
-
                             }
+                            break;
 
                         } catch (InputMismatchException e) {
                             System.out.println("Invalid money format. Try again");
-                            withdraww = scanner.nextDouble();
+                            scanner.nextLine();
                         }
                     }
                     aim.withdraw(withdraww);
@@ -138,10 +137,11 @@ public class accountMain {
 
                 case "d":
                     System.out.println("-----Viewing all accounts-----");
-                    for (account i : accounts) {
-                        if (accounts.isEmpty()) {
-                            System.out.println("There are no accounts in the system.");
-                        } else {
+                    if (accounts.isEmpty()) {
+                        System.out.println("There are no accounts in the system.");
+                        break;
+                    } else {
+                        for (account i : accounts) {
                             System.out.println("Name: " + i.name + " | Balance: " + i.balance);
                         }
                     }
